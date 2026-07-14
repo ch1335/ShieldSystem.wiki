@@ -1,7 +1,9 @@
+**English** | [中文](Home-ZH)
+
 Welcome to the ShieldSystem wiki!
 
 # Create new shield type:
-```
+```js
 StartupEvents.registry("shield_system:shield_type", event => {
     //Create a simple unit shield that exists permanently
     event.create("kubejs_test_unit")
@@ -111,17 +113,24 @@ ShieldSystemEvents.RegisterShieldPriority(event => {
 
 # ShieldAPI
 
-```
+```js
 EntityEvents.afterHurt(event => {
 //There are two situations to add shield values to a shield:
 //If the target shield is a shield group, a unit shield will be created based on the provided shield value, and then the unit shield will be added to the shield group
 //If the target shield is a unit shield, the shield value will be directly increased on the basis of the original shield value
-    ShieldAPI.addShieldAmount(event.entity, "kubejs:kubejs_test_decay", 80)
+    ShieldAPI.addShieldAmount(event.entity, "kubejs:kubejs_test_decay", 80)
 
     //reduce shield
     ShieldAPI.reduceShieldAmount(event.entity, "kubejs:kubejs_test_decay", 40)
     //get shield instance
     var shieldInstance = ShieldAPI.getShieldInstance(event.entity, "kubejs:kubejs_test_decay")
 
+    //The mod provides you with two default shield types, which you can use directly without registration.
+
+    //Adds a 10 shield that decays continuously for 5 seconds
+    ShieldAPI.addCommonDecayShield(event.entity,10,100)
+
+    //Adds a shield for 5 seconds to the player
+    ShieldAPI.addCommonTimeLimitedShield(event.entity,10,100)
 })
 ```
